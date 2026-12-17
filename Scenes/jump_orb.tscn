@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://modobv1ht38q"]
+
+[ext_resource type="Script" uid="uid://cku3q276c4lkb" path="res://Scenes/jump_orb.gd" id="1_236dh"]
+[ext_resource type="Texture2D" uid="uid://btew02rdcw1tm" path="res://Art/jmprb.png" id="2_236dh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_4hqsl"]
+radius = 20.0
+
+[node name="Jump_orb" type="Node2D" unique_id=1820436499]
+script = ExtResource("1_236dh")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=697584177]
+texture_filter = 1
+position = Vector2(-2.1457672e-06, 2.3841858e-06)
+scale = Vector2(2.5000002, 2.4999998)
+texture = ExtResource("2_236dh")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1263360194]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1449479010]
+shape = SubResource("CircleShape2D_4hqsl")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

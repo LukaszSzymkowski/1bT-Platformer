@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://bsyeiyh1527lg"]
+
+[ext_resource type="PackedScene" uid="uid://bi16q3ttrdl3m" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://cbp54ystmurw8" path="res://Scenes/enemy.tscn" id="3_8gbba"]
+[ext_resource type="PackedScene" uid="uid://modobv1ht38q" path="res://Scenes/jump_orb.tscn" id="4_jjvhh"]
+[ext_resource type="Texture2D" uid="uid://ody3iw3lomrr" path="res://Scenes/world_tileset.png" id="5_ground"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4hqsl"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_d1ilt"]
+texture = ExtResource("5_ground")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+0:1/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2j8x4"]
+physics_layer_0/collision_layer = 1
+sources/3 = SubResource("TileSetAtlasSource_d1ilt")
+
+[node name="Main" type="Node2D" unique_id=1128239121]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1546056358]
+offset_left = -47975.0
+offset_top = -28183.0
+offset_right = 44419.0
+offset_bottom = 28312.0
+mouse_filter = 2
+color = Color(0.9372549, 0.54509807, 0.6, 1)
+
+[node name="Player" parent="." unique_id=1830398823 instance=ExtResource("1_jjgbg")]
+
+[node name="Hit_area" parent="Player/CharacterBody2D" parent_id_path=PackedInt32Array(1830398823, 1879999799) index="1" unique_id=33526394]
+scale = Vector2(1.615, 1.615)
+
+[node name="CollisionShape2D" parent="Player/CharacterBody2D/Hit_area" index="0" unique_id=179023581]
+position = Vector2(18.635, 0)
+
+[node name="Sprite2D" parent="Player/CharacterBody2D/Hit_area" index="1" unique_id=1190632368]
+position = Vector2(18.627, 0)
+
+[node name="Enemy" parent="." unique_id=1118960418 instance=ExtResource("3_8gbba")]
+position = Vector2(113.683, -8.05)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2079342705]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1998888732]
+position = Vector2(0, 200)
+shape = SubResource("WorldBoundaryShape2D_4hqsl")
+
+[node name="Jump_orb" parent="." unique_id=1820436499 instance=ExtResource("4_jjvhh")]
+position = Vector2(195, 6)
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=29953356]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAD+/wEAAwAAAAAAAAD//wEAAwAAAAAAAAAAAAEAAwAAAAAAAAABAAEAAwAAAAAAAAABAAIAAwAAAAEAAAADAAEAAwAAAAAAAAACAAEAAwAAAAAAAAADAAIAAwAAAAEAAAACAAIAAwAAAAEAAAD+/wMAAwAAAAEAAAD//wMAAwAAAAEAAAADAAMAAwAAAAEAAAACAAMAAwAAAAEAAAAAAAMAAwAAAAEAAAABAAMAAwAAAAEAAAAGAAEAAwAAAAAAAAAHAAEAAwAAAAAAAAAIAAEAAwAAAAAAAAAJAAEAAwAAAAAAAAAPAAEAAwAAAAAAAAAUAAEAAwAAAAAAAAAQAAEAAwAAAAAAAAARAAEAAwAAAAAAAAASAAEAAwAAAAAAAAATAAEAAwAAAAAAAAAcAAEAAwAAAAAAAAAdAAEAAwAAAAAAAAAeAAEAAwAAAAAAAAAfAAEAAwAAAAAAAAAgAAEAAwAAAAAAAAAhAAEAAwAAAAAAAAAiAAEAAwAAAAAAAAAjAAEAAwAAAAAAAAAkAAEAAwAAAAAAAAAGAAIAAwAAAAEAAAAJAAIAAwAAAAEAAAAHAAIAAwAAAAEAAAAIAAIAAwAAAAEAAAAPAAIAAwAAAAEAAAAQAAIAAwAAAAEAAAAUAAIAAwAAAAEAAAATAAIAAwAAAAEAAAARAAIAAwAAAAEAAAASAAIAAwAAAAEAAAAGAAMAAwAAAAEAAAAJAAMAAwAAAAEAAAAIAAMAAwAAAAEAAAAHAAMAAwAAAAEAAAAPAAMAAwAAAAEAAAAUAAMAAwAAAAEAAAATAAMAAwAAAAEAAAARAAMAAwAAAAEAAAASAAMAAwAAAAEAAAAQAAMAAwAAAAEAAAAkAAIAAwAAAAAAAAAkAAMAAwAAAAAAAAAcAAMAAwAAAAAAAAAcAAIAAwAAAAAAAAAdAAIAAwAAAAAAAAAdAAMAAwAAAAAAAAAeAAMAAwAAAAAAAAAeAAIAAwAAAAAAAAAfAAMAAwAAAAAAAAAfAAIAAwAAAAAAAAAgAAMAAwAAAAAAAAAgAAIAAwAAAAAAAAAhAAMAAwAAAAAAAAAhAAIAAwAAAAAAAAAiAAIAAwAAAAAAAAAiAAMAAwAAAAAAAAAjAAMAAwAAAAAAAAAjAAIAAwAAAAAAAAAcAAQABAAAAAAAAAAdAAQABAAAAAAAAAAeAAQABAAAAAAAAAAfAAQABAAAAAAAAAAgAAQABAAAAAAAAAAhAAQABAAAAAAAAAAiAAQABAAAAAAAAAAjAAQABAAAAAAAAAAkAAQABAAAAAAAAAD+/wIAAwAAAAEAAAD//wIAAwAAAAEAAAAAAAIAAwAAAAEAAAA=")
+tile_set = SubResource("TileSet_2j8x4")
+
+[node name="Enemy2" parent="." unique_id=1213586669 instance=ExtResource("3_8gbba")]
+position = Vector2(270, 3)
+
+[node name="Enemy3" parent="." unique_id=1280685330 instance=ExtResource("3_8gbba")]
+position = Vector2(491, 4)
+
+[node name="Jump_orb2" parent="." unique_id=2054255888 instance=ExtResource("4_jjvhh")]
+position = Vector2(394, 6)
+
+[editable path="Player"]
+[editable path="Enemy"]
